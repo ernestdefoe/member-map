@@ -4,9 +4,9 @@ namespace ErnestDefoe\MemberMap\Http;
 
 use ErnestDefoe\MemberMap\Settings;
 use Flarum\Frontend\Document;
-use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\TranslatorInterface;
+use Flarum\Settings\SettingsRepositoryInterface;
 
 /**
  * The /map page as the server sends it: title, canonical URL, and noindex

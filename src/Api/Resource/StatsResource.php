@@ -17,7 +17,7 @@ use Tobyz\JsonApiServer\Context;
 
 /**
  * The `member-map-stats` type, one record: GET /api/member-map-stats/map
- *  ->  {members, countries: [[code, count], ...]}
+ *  ->  {members, countries: [[code, count], ...]}.
  *
  * For the "Where we are" widget, which sits on pages that aren't the map:
  * counts only, no names or places. One grouped query, cached ten minutes

@@ -3,11 +3,11 @@
 namespace ErnestDefoe\MemberMap;
 
 use Carbon\Carbon;
+use ErnestDefoe\MemberMap\Api\RateLimit;
+use ErnestDefoe\MemberMap\Job\LookUpPlace;
 use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
-use ErnestDefoe\MemberMap\Api\RateLimit;
-use ErnestDefoe\MemberMap\Job\LookUpPlace;
 use GuzzleHttp\Client;
 use Illuminate\Contracts\Cache\LockProvider;
 use Illuminate\Contracts\Cache\Repository as Cache;

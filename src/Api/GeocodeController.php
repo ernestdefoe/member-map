@@ -15,7 +15,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * GET /api/member-map/geocode
+ * GET /api/member-map/geocode.
  *
  *   ?q=Nashville                          places matching the text
  *   ?lat=36.15&lng=-86.78&precision=city  what a saved location there would show as
