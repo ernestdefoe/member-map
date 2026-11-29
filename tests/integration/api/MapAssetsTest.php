@@ -20,20 +20,32 @@ class MapAssetsTest extends TestCase
         $this->extension('ernestdefoe-member-map');
     }
 
-    private function published(string $path): ?string
+    /**
+     * A published chunk by its name: js/ernestdefoe-member-map/forum/map/engine.js on Flarum 2.0,
+     * engine.<content hash>.js on 2.1+ (JsChunkCompiler), whose loader asks for the hashed name.
+     */
+    private function published(string $chunk): ?string
     {
         // Rendering a forum page publishes the lazy chunks, as on a real install.
         $this->send($this->request('GET', '/'));
 
         $assets = $this->app()->getContainer()->make('filesystem')->disk('flarum-assets');
+        $dir = 'js/ernestdefoe-member-map/forum/'.dirname($chunk);
+        $pattern = '#^'.preg_quote($dir.'/'.basename($chunk), '#').'(\.[0-9a-f]{32})?\.js$#';
 
-        return $assets->exists($path) ? $assets->get($path) : null;
+        foreach ($assets->files($dir) as $file) {
+            if (preg_match($pattern, $file)) {
+                return $assets->get($file);
+            }
+        }
+
+        return null;
     }
 
     #[Test]
     public function engine_chunk_is_published_with_the_worker_inside(): void
     {
-        $engine = $this->published('js/ernestdefoe-member-map/forum/map/engine.js');
+        $engine = $this->published('map/engine');
 
         $this->assertNotNull($engine, 'The engine chunk is published.');
         // The worker's own entry point, from maplibre-gl-worker.mjs.
@@ -44,7 +56,7 @@ class MapAssetsTest extends TestCase
     #[Test]
     public function flarum_leaves_the_bundled_worker_intact(): void
     {
-        $engine = $this->published('js/ernestdefoe-member-map/forum/map/engine.js');
+        $engine = $this->published('map/engine');
 
         // Flarum strips "//# sourceMappingURL" through the end of the line from every chunk, then
         // adds its own on the last line. One left inside the one-line worker string would cut the
@@ -57,7 +69,7 @@ class MapAssetsTest extends TestCase
     #[Test]
     public function the_map_asks_for_no_worker_file(): void
     {
-        $this->assertNull($this->published('js/ernestdefoe-member-map/forum/map/maplibre-worker.js'));
+        $this->assertNull($this->published('map/maplibre-worker'));
 
         foreach (glob(__DIR__.'/../../../js/dist/forum/**/*.js') ?: [] as $chunk) {
             $this->assertStringNotContainsString('maplibre-worker.js', file_get_contents($chunk), basename($chunk));
