@@ -133,6 +133,6 @@ return [
         ])
         // Page Builder's block contract has a server half.
         ->whenExtensionEnabled('ernestdefoe-page-builder', fn () => [
-            new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\MemberMap\Widget\WhereWeAreBlock::class),
+            new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\MemberMap\Widget\WhereWeAreBlock::class),
         ]),
 ];

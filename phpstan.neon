@@ -21,7 +21,7 @@ parameters:
         # Page Builder is a private package: its extender is only built when it is enabled (Extend\Conditional).
         -
             identifier: class.notFound
-            message: '#Ernestdefoe\\PageBuilder\\Extend\\PageBuilderBlock#'
+            message: '#ErnestDefoe\\PageBuilder\\Extend\\PageBuilderBlock#'
             path: extend.php
     excludePaths:
         # Implements Page Builder's interface; loaded only when Page Builder is installed.
