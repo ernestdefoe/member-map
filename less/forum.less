@@ -9,7 +9,7 @@
   color: inherit;
   text-decoration: none;
   .icon {
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
 }
 
@@ -128,8 +128,8 @@
   &-results {
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     z-index: 5;
     margin: 4px 0 0;
     padding: 4px 0;
@@ -148,7 +148,7 @@
       padding: 8px 12px;
       border: 0;
       background: none;
-      text-align: left;
+      text-align: start;
       font: inherit;
       color: var(--text-color);
       cursor: pointer;
@@ -186,7 +186,8 @@
     width: auto;
     max-width: 180px;
     height: auto;
-    padding: 6px 28px 6px 12px;
+    padding-block: 6px;
+    padding-inline: 12px 28px;
     border-radius: 999px;
     font-size: 13px;
   }
@@ -355,7 +356,7 @@
   }
   &-badge {
     position: absolute;
-    right: -6px;
+    inset-inline-end: -6px;
     bottom: -4px;
     width: 18px;
     height: 18px;
@@ -393,7 +394,7 @@
       box-sizing: border-box;
       // Enough of each face shows for its initial to read.
       & + .Avatar {
-        margin-left: -8px;
+        margin-inline-start: -8px;
       }
     }
   }
@@ -401,7 +402,7 @@
   &-count {
     position: absolute;
     bottom: calc(100% - 8px);
-    left: calc(100% - 14px);
+    inset-inline-start: calc(100% - 14px);
     min-width: 20px;
     height: 20px;
     padding: 0 5px;
@@ -419,7 +420,7 @@
   &.is-online::after {
     content: '';
     position: absolute;
-    left: -2px;
+    inset-inline-start: -2px;
     bottom: -2px;
     width: 10px;
     height: 10px;
@@ -445,7 +446,7 @@
   height: 34px;
   padding: 0;
   border: 3px solid var(--body-bg);
-  border-radius: 50% 50% 50% 0;
+  border-radius: 50% 50% 50% 0; // rtl: physical: the point marks the spot on the map
   rotate: -45deg;
   background: #db2777;
   color: #fff;
@@ -525,10 +526,10 @@
     border-bottom-color: var(--body-bg);
   }
   &.maplibregl-popup-anchor-left .maplibregl-popup-tip {
-    border-right-color: var(--body-bg);
+    border-right-color: var(--body-bg); // rtl: physical (MapLibre anchors are physical)
   }
   &.maplibregl-popup-anchor-right .maplibregl-popup-tip {
-    border-left-color: var(--body-bg);
+    border-left-color: var(--body-bg); // rtl: physical (MapLibre anchors are physical)
   }
   .maplibregl-popup-close-button {
     width: 28px;
@@ -549,7 +550,7 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 10px;
-    padding-right: 20px;
+    padding-right: 20px; // rtl: physical: room for MapLibre's close button, which sits top right
   }
   &-who {
     min-width: 0;
@@ -614,7 +615,7 @@
     background: none;
     color: var(--text-color);
     font: inherit;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     min-width: 0;
     &:hover,
@@ -642,7 +643,7 @@
     font-weight: bold;
     font-size: 15px;
     margin-bottom: 8px;
-    padding-right: 20px;
+    padding-right: 20px; // rtl: physical: room for MapLibre's close button, which sits top right
     color: var(--text-color);
     .icon {
       color: #db2777;
@@ -675,8 +676,8 @@
 // Phones: the card slides up from the bottom.
 .MemberMapSheet {
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   z-index: 1060;
   max-height: 70svh;
@@ -703,7 +704,7 @@
   .MemberMapSheet-close {
     position: absolute;
     top: 6px;
-    right: 8px;
+    inset-inline-end: 8px;
     color: var(--muted-color);
   }
 }
@@ -768,7 +769,7 @@
   }
   &-meta {
     grid-area: meta;
-    padding-left: 32px;
+    padding-inline-start: 32px;
     color: var(--muted-color);
     font-size: 12px;
     min-width: 0;
@@ -835,7 +836,7 @@
     }
   }
   .Button--link {
-    margin-left: auto;
+    margin-inline-start: auto;
     padding-top: 0;
     padding-bottom: 0;
   }
@@ -883,7 +884,7 @@
     padding: 8px 10px;
     border: 0;
     background: none;
-    text-align: left;
+    text-align: start;
     color: var(--control-color, var(--text-color));
     font: inherit;
     cursor: pointer;
@@ -916,8 +917,8 @@
 
 .MemberMapLocationModal {
   .MemberMapLocationModal-pinToggle {
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 0;
     color: var(--link-color, var(--primary-color));
   }
   &-precision,
@@ -972,7 +973,7 @@
   isolation: isolate;
   &-tiles {
     position: absolute;
-    left: 50%;
+    inset-inline-start: 50%;
     top: 50%;
     width: 512px;
     height: 512px;
@@ -988,11 +989,12 @@
   }
   &-dot {
     position: absolute;
-    left: 50%;
+    inset-inline-start: 50%;
     top: 50%;
     width: 14px;
     height: 14px;
-    margin: -7px 0 0 -7px;
+    margin-block: -7px 0;
+    margin-inline: -7px 0;
     border-radius: 50%;
     background: var(--primary-color);
     border: 3px solid #fff;
@@ -1001,8 +1003,8 @@
   }
   &-label {
     position: absolute;
-    left: 6px;
-    right: 6px;
+    inset-inline-start: 6px;
+    inset-inline-end: 6px;
     bottom: 6px;
     padding: 3px 8px;
     border-radius: 6px;
@@ -1074,8 +1076,8 @@
     overflow-x: auto;
     padding-bottom: 2px;
     margin: 0 -15px;
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-inline-start: 15px;
+    padding-inline-end: 15px;
     scrollbar-width: none;
   }
   // A full-screen map, edge to edge, under the header.
