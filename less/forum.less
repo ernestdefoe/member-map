@@ -973,7 +973,9 @@
   isolation: isolate;
   &-tiles {
     position: absolute;
-    inset-inline-start: 50%;
+    // rtl: physical. The JS pulls the tiles back by margin-left (the point's x
+    // from their left edge), so they hang from left: 50% in either direction.
+    left: 50%;
     top: 50%;
     width: 512px;
     height: 512px;
