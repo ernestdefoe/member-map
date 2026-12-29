@@ -17,7 +17,7 @@ export function profileUrl(slug: string): string {
   return app.route('user', { username: slug });
 }
 
-/** An avatar as DOM, text set as text. */
+/** An avatar as DOM, text set as text. A picture that doesn't load (Gravatar may have none) becomes the initial. */
 export function avatarEl(name: string, url: string | null, size = ''): HTMLElement {
   if (url) {
     const img = document.createElement('img');
@@ -26,8 +26,13 @@ export function avatarEl(name: string, url: string | null, size = ''): HTMLEleme
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
+    img.addEventListener('error', () => img.replaceWith(initialEl(name, size)), { once: true });
     return img;
   }
+  return initialEl(name, size);
+}
+
+function initialEl(name: string, size: string): HTMLElement {
   const span = document.createElement('span');
   span.className = 'Avatar ' + size;
   span.style.setProperty('--avatar-bg', '#' + stringToColor(name));

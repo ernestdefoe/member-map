@@ -125,6 +125,9 @@ return [
         ->whenExtensionEnabled('ianm-follow-users', fn () => [
             new Binding(Integrations\Follows::class, Integrations\FollowUsersFollows::class),
         ])
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [
+            new Binding(Integrations\Pictures::class, Integrations\GravatarPictures::class),
+        ])
         ->whenExtensionEnabled('flarum-tags', fn () => [
             new Binding(Integrations\MeetupTags::class, Integrations\TagsMeetupTags::class),
         ])

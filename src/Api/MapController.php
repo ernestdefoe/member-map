@@ -4,6 +4,7 @@ namespace ErnestDefoe\MemberMap\Api;
 
 use Carbon\Carbon;
 use ErnestDefoe\MemberMap\Integrations\Follows;
+use ErnestDefoe\MemberMap\Integrations\Pictures;
 use ErnestDefoe\MemberMap\Jitter;
 use ErnestDefoe\MemberMap\Location;
 use ErnestDefoe\MemberMap\Meetup;
@@ -52,6 +53,7 @@ class MapController implements RequestHandlerInterface
         private readonly SlugManager $slugs,
         private readonly SettingsRepositoryInterface $settings,
         private readonly Follows $follows,
+        private readonly Pictures $pictures,
     ) {
     }
 
@@ -110,7 +112,7 @@ class MapController implements RequestHandlerInterface
                 [$lat, $lng] = Jitter::apply((int) $user->id, $lat, $lng);
             }
 
-            $members[] = [(int) $user->id, $lat, $lng, $user->display_name, $slugs->toSlug($user), $user->avatar_url, $user->getAttribute('mm_cc'), $user->getAttribute('mm_tz'), $label, self::flags($user, $seesLastSeen)];
+            $members[] = [(int) $user->id, $lat, $lng, $user->display_name, $slugs->toSlug($user), $this->pictures->of($user), $user->getAttribute('mm_cc'), $user->getAttribute('mm_tz'), $label, self::flags($user, $seesLastSeen)];
         }
 
         return [$members, $me];
@@ -161,7 +163,7 @@ class MapController implements RequestHandlerInterface
             ->orderBy("$table.starts_on")
             ->limit(500)
             ->get()
-            ->map(fn (User $user) => [(int) $user->id, (float) $user->getAttribute('mm_lat'), (float) $user->getAttribute('mm_lng'), (string) $user->getAttribute('mm_label'), substr((string) $user->getAttribute('mm_starts'), 0, 10), substr((string) $user->getAttribute('mm_ends'), 0, 10), $user->display_name, $slugs->toSlug($user), $user->avatar_url])
+            ->map(fn (User $user) => [(int) $user->id, (float) $user->getAttribute('mm_lat'), (float) $user->getAttribute('mm_lng'), (string) $user->getAttribute('mm_label'), substr((string) $user->getAttribute('mm_starts'), 0, 10), substr((string) $user->getAttribute('mm_ends'), 0, 10), $user->display_name, $slugs->toSlug($user), $this->pictures->of($user)])
             ->all();
     }
 

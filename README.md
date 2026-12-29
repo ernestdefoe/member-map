@@ -17,6 +17,7 @@ An opt-in map of where your community's members are, for Flarum 2.
 - **Permissions** to view the map, appear on it, add travel pins and plan meetups. Guests can't see it unless you allow them.
 - **Light on your forum.** The map engine loads only on the map page. All the map's markers come from one query; the profile line costs one query per page however many users it shows. Place lookups run on your server (Nominatim by default, swappable), one a second at most, cached 30 days. A lookup never waits for its turn: it is refused at once and the browser asks again a second later.
 - **Built on Flarum's API.** Places, trips, meetups and the widget's counts are JSON:API resources (`member-map-locations`, `member-map-trips`, `member-map-meetups`, `member-map-stats`). Two read-only endpoints stay plain on purpose: `GET /api/member-map` sends the markers as compact rows (a fraction of the size of JSON:API documents for thousands of members, and only what the map draws, which keeps the privacy surface small), and `GET /api/member-map/geocode` is a place lookup with nothing stored.
+- **Gravatar**: with the Gravatar extension (`ianm/gravatar`), the map shows the same pictures as the rest of the forum and follows that extension's settings.
 - **GDPR**: with Flarum's GDPR extension, places and trips are part of a member's data export and are removed on erasure.
 
 ## Install
