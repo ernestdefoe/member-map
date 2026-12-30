@@ -7,12 +7,15 @@
     "build": "webpack --mode production",
     "format": "prettier --write src",
     "format-check": "prettier --check src",
-    "check-typings": "tsc --noEmit"
+    "check-typings": "tsc --noEmit",
+    "test": "node --import ./tests/setup.mjs --test tests/*.test.tsx"
   },
   "devDependencies": {
     "@flarum/prettier-config": "^1.0.0",
     "flarum-tsconfig": "^2.0.0",
     "flarum-webpack-config": "^3.1.0",
+    "jsdom": "^26.1.0",
+    "mithril": "^2.3.8",
     "prettier": "^3.9.10",
     "typescript": "^5.9.3",
     "webpack": "^5.0.0",

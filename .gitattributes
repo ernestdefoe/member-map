@@ -3,3 +3,6 @@
 /phpstan.neon export-ignore
 /screenshots export-ignore
 /CLAUDE.md export-ignore
+/js/tests export-ignore
+/js/package.json export-ignore
+/js/package-lock.json export-ignore

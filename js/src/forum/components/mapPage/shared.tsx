@@ -40,15 +40,25 @@ function initialEl(name: string, size: string): HTMLElement {
   return span;
 }
 
-/** The same avatar inside Mithril views (cards, lists): drawn once as DOM. */
+/** The same avatar inside Mithril views (cards, lists), drawn as DOM. */
 export class Avatar extends Component<{ name: string; url: string | null; size?: string }> {
+  private drawn = '';
+
   view() {
-    return (
-      <span
-        className="MemberMap-avatar"
-        oncreate={(vnode: any) => vnode.dom.replaceChildren(avatarEl(this.attrs.name, this.attrs.url, this.attrs.size || ''))}
-      />
-    );
+    return <span className="MemberMap-avatar" oncreate={(vnode: any) => this.draw(vnode.dom)} onupdate={(vnode: any) => this.draw(vnode.dom)} />;
+  }
+
+  /**
+   * 🚨 Mithril keeps this element when a card or a row goes from one member to
+   * another, so it has to be drawn again then. Only then: at every redraw the
+   * pictures would load again and flicker.
+   */
+  private draw(dom: HTMLElement): void {
+    const { name, url, size = '' } = this.attrs;
+    const now = JSON.stringify([name, url, size]);
+    if (now === this.drawn) return;
+    this.drawn = now;
+    dom.replaceChildren(avatarEl(name, url, size));
   }
 }
 
