@@ -335,16 +335,28 @@ export default class MapPage extends Page {
 
   /** The map's top just under the header, and what was tapped above the sheet (about half the screen). */
   showAboveSheet(lngLat: [number, number]) {
-    const still = this.engine.reducedMotion();
-    const box = this.map.getContainer() as HTMLElement;
-    const header = (document.querySelector('#header') as HTMLElement | null)?.offsetHeight || 0;
-    const top = box.getBoundingClientRect().top - header;
-    if (Math.abs(top) > 2) window.scrollBy({ top, behavior: still ? 'auto' : 'smooth' });
+    this.scrollToMap('start');
     this.map.easeTo({
       center: lngLat,
-      duration: still ? 0 : 400,
-      padding: { top: 0, bottom: Math.round(box.clientHeight * 0.45), left: 0, right: 0 },
+      duration: this.engine.reducedMotion() ? 0 : 400,
+      padding: { top: 0, bottom: Math.round(this.map.getContainer().clientHeight * 0.45), left: 0, right: 0 },
     });
+  }
+
+  /**
+   * Brings the map into view, below the bar that covers the top of the page.
+   *
+   * 🚨 On phones that bar is #app-navigation. #header is inside the side drawer
+   * there and as tall as the screen, which sent the map off the page.
+   */
+  private scrollToMap(block: 'start' | 'nearest') {
+    const box = this.map.getContainer() as HTMLElement;
+    const bar = document.querySelector(this.phone.matches ? '#app-navigation' : '#header');
+    const covered = bar?.getBoundingClientRect().bottom || 0;
+    // A theme with a taller bar may already keep that room free for every scroll.
+    const kept = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    box.style.scrollMarginTop = Math.max(0, covered - kept) + 'px';
+    box.scrollIntoView({ behavior: this.engine.reducedMotion() ? 'auto' : 'smooth', block });
   }
 
   close() {
@@ -462,7 +474,7 @@ export default class MapPage extends Page {
   focusMember(id: number) {
     const row = this.byId.get(id);
     if (!row || !this.map) return;
-    this.map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    this.scrollToMap('nearest');
     this.map.flyTo({ center: [row[2], row[1]], zoom: Math.max(this.map.getZoom(), 8), duration: this.engine.reducedMotion() ? 0 : 1200 });
     this.map.once('moveend', () => this.select({ kind: 'member', member: row }, [row[2], row[1]]));
   }
